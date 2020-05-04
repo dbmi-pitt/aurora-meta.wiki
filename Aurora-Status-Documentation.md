@@ -1,14 +1,5 @@
 Here is the hackmd link to document: https://hackmd.io/NmpxWh-OTR6ToBpGoPksxg
 
----
-title: 'Aurora US'
-disqus: hackmd
----
-
-# Table of Contents
-
-[TOC]
-
 # 1. Data  
 The data transferred can be found in pghbio under the folder:
 ```
