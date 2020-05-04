@@ -296,7 +296,7 @@ The required input files for this is just gene expression data set, with HUGO sy
 I used two datasets for calculating tumor purity, which gives us two results. The datasets are:
 
 1. SABCS 125 samples expression dataset provided in Box: `AURORA_UQN_125_log2_w0_70p_batch_corrected_mdctr.st.txt`
-2. Gene level count data from 253 samples available in PSC. 
+2. Gene level count data from 253 samples available in PSC. `/pghbio/aurora/data/aurora/RNA-Seq/Aurora/Quants/gene` 
 
 ### 8.1.1. SABCS
 The file with log2 values provided in Box was directly used for analysis and the results were generated.
