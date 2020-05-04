@@ -43,9 +43,9 @@ achakka: DNA-Seq$ tree -d -L 2
     └── VCFs
 ```
 ## 2.2. Files summary
-The DNA-Seq data includes data for WES and WGS files.
+The DNA-Seq data includes data for WES and WGS samples.
 
-**For WES, we have the following samples:**
+**For WES, we have the following files:**
 1. Fastq
 2. BAMs
 3. VCFs
@@ -63,7 +63,7 @@ The summary of files can be seen below
 | Ann VCFs     | 200     | 
 | Cellularity & Clonality     | 47     | 
 
-**For WGS, we have the following samples:**
+**For WGS, we have the following files:**
 1. Fastq
 2. BAMs
 3. VCFs
