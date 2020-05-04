@@ -302,7 +302,18 @@ I used two datasets for calculating tumor purity, which gives us two results. Th
 The file with log2 values provided in Box was directly used for analysis and the results were generated.
 
 It wasn't clear if log2 values or unlog should be used. So, I unlogged the data as well and ran the algorithm. Both produced the same results.
+```
+library(estimate)
 
+## SAPS samples
+# log values
+filterCommonGenes(input.f="../../Results/RNA-Seq/AURORA_UQN_125_log2_w0_70p_batch_corrected_mdctr.st.txt", 
+                  output.f="../../Results/RNA-Seq/ESTIMATE/SAPS/genes_log.gct", 
+                  id="GeneSymbol")
+estimateScore("../../Results/RNA-Seq/ESTIMATE/SAPS/genes_log.gct", 
+              "../../Results/RNA-Seq/ESTIMATE/SAPS/estimate_score_log.gct", 
+              platform="illumina")
+```
 
 ### 8.1.2. 253 samples
 The gene level counts from 253 samples were used for this analysis. The first two rows includes the sample name and header. So, this had to be removed before proceeding with the analysis.
