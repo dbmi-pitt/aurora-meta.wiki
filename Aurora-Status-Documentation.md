@@ -319,7 +319,51 @@ estimateScore("../../Results/RNA-Seq/ESTIMATE/SAPS/genes_log.gct",
 The gene level counts from 253 samples were used for this analysis. The first two rows includes the sample name and header. So, this had to be removed before proceeding with the analysis.
 
 The raw gene level counts were normalized and converted to CPM values using edgeR package. This CPM matrix was provided as input for ESTIMATE algorithm.
+```
+library("edgeR")
+library(estimate)
 
+# mapping between aliquots and file names (gene-level quants)
+map.file <- read.delim2("rnaseq_mapping.txt")
+files <- list.files("../../Results/RNA-Seq/Quants/gene", pattern="*salmon_gene.txt", full.names=TRUE)
+
+# list of gene level quant files
+metadata <- as.data.frame(files)
+metadata$filenames <- gsub("../../Results/RNA-Seq/Quants/gene/", "", files)
+
+# merge mapping file with filenames
+metadata <- merge.data.frame(metadata, map.file, by.x = "filenames", by.y = "Gene")
+
+## get count data as dge object
+counts = readDGE(files)$counts
+colnames(counts) = metadata$BCR.aliquot.barcode
+
+# normalize
+d = DGEList(counts=counts)
+# Estimate normalization factors using
+d = calcNormFactors(d)
+
+# simple design
+d = estimateCommonDisp(d)
+d = estimateTagwiseDisp(d)
+n_cpms = cpm(d, normalized.lib.sizes = TRUE)
+
+# add gene names as a column
+gene_names_n <- row.names(n_cpms)
+n_cpms <- cbind(gene_names_n, n_cpms)
+
+# write the cpm output
+write.table(n_cpms, file = "../../Results/RNA-Seq/Counts/Aurora_253_samples_gene_counts_cpm_normalized.txt",
+            quote = FALSE, sep = "\t", row.names = FALSE)
+
+## ESTIMATE tumor purity
+filterCommonGenes(input.f="../../Results/RNA-Seq/Counts/Aurora_253_samples_gene_counts_cpm_normalized.txt", 
+                  output.f="../../Results/RNA-Seq/ESTIMATE/253_samples/genes_ncpms.gct", 
+                  id="GeneSymbol")
+estimateScore("../../Results/RNA-Seq/ESTIMATE/253_samples/genes_ncpms.gct", 
+              "../../Results/RNA-Seq/ESTIMATE/253_samples/estimate_score_ncpms.gct", 
+              platform="illumina")
+```
 ## 8.2. Results
 
 The results of both datasets can be found in the excel sheet *estimateresults.xlsx* file on Box.
