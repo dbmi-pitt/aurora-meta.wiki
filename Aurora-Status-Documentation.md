@@ -1,1 +1,332 @@
 Here is the hackmd link to document: https://hackmd.io/NmpxWh-OTR6ToBpGoPksxg
+
+---
+title: 'Aurora US'
+disqus: hackmd
+---
+
+# Table of Contents
+
+[TOC]
+
+# 1. Data  
+The data transferred can be found in pghbio under the folder:
+```
+/pghbio/aurora/data/aurora
+```
+
+Under this folder you can see the following sub-folders.
+ 
+1. DNA-Seq
+2. RNA-Seq
+3. Methylation
+4. HE_slides_101719
+5. Metadata
+6. XMLs
+
+Softlinks of all the files were used to organize by patient. They can be found in:
+
+```
+/pghbio/aurora/data/ByPatient
+```
+
+# 2. DNA-Seq
+
+## 2.1. Location
+The DNA-Seq files can be found in:
+```
+achakka: DNA-Seq$ pwd
+/pghbio/aurora/data/aurora/DNA-Seq
+achakka: DNA-Seq$ tree -d -L 2
+.
+├── Metadata
+├── WES
+│   ├── Annotation
+│   ├── BAMs
+│   ├── clonality_cellularity
+│   └── VCFs
+└── WGS
+    ├── Annotation
+    ├── BAMs
+    ├── CNVs
+    └── VCFs
+```
+## 2.2. Files summary
+The DNA-Seq data includes data for WES and WGS files.
+
+**For WES, we have the following samples:**
+1. Fastq
+2. BAMs
+3. VCFs
+4. Annotation VCFs
+5. Cellularity and Clonality
+
+
+The summary of files can be seen below
+
+| File_type | No. of files | 
+| -------- | -------- | 
+| BAMs     | 198     | 
+| BAIs     | 198     | 
+| VCFs     | 193     | 
+| Ann VCFs     | 200     | 
+| Cellularity & Clonality     | 47     | 
+
+**For WGS, we have the following samples:**
+1. Fastq
+2. BAMs
+3. VCFs
+4. Annotation VCFs
+5. CNVs
+
+| File_type | No. of files | 
+| -------- | -------- | 
+| BAMs     | 193     | 
+| BAIs     | 193     | 
+| VCFs     | 193     | 
+| Ann VCFs     | 193     | 
+| CNV CSV    | 191     | 
+| CNV modeled PNGs    | 191     | 
+| CNV denoised PNGs    | 191     | 
+
+A table summarizing the number of files can be seen below:
+
+
+## 2.3. Notes
+1. 7 WES samples were re-analyzed. We received 5 BAMs and 7 annotation VCFs.
+2. Clonality and cellularity information were provided with 47 normal patient id's.
+
+
+## 2.4. Issues
+1. 11 patients seem to have tumor name mismatches in the VCF files. This is true for both WES and WGS samples.
+2. There are 144 mutect2 variant calling VCF files.
+3. 53 VCF files have a mismatch with tumor name and the VCF file.
+4. These 53 VCF files belong to 11 patients. The patients are as below:
+AUR-AE5H
+AUR-AER4
+AUR-AER6
+AUR-AF99
+AUR-AFE4
+AUR-AFE5
+AUR-AFEA
+AUR-AFEC
+AUR-AFKB
+AUR-AFSO
+AUR-AFUL
+5. Ben acknowledged the issue and we are yet to receive the corrected VCF files.
+6. The CNV files provided includes only the ratios at gene level. We need segmentation files as well.
+
+
+# 3. RNA-Seq
+
+## 3.1. Location
+The RNA-Seq files can be found in the folder:
+
+```
+achakka: RNA-Seq$ pwd
+/pghbio/aurora/data/aurora/RNA-Seq
+achakka: RNA-Seq$ tree -d -L 2
+.
+└── Aurora
+    ├── BAMs
+    ├── Fastq
+    ├── Level4
+    ├── MAFs
+    ├── Quants
+    └── VCFs
+```
+
+## 3.2. Files summary
+
+The RNA-Seq data includes files for Fastq, BAMs, quants, VCFs and MAfs
+
+A table summarizing the number of files can be seen below:
+
+
+
+| File_type | No. of files | 
+| -------- | -------- | 
+| Fastq R1     | 253     | 
+| Fastq R2     | 253     | 
+| BAMs     | 253     | 
+| BAIs     | 253     | 
+| Quant Raw     | 253     | 
+| Quant Gene level     | 253     |
+| Quant Gene normalized     | 253     |
+| Level4 (SABCS)     | 3     | 
+| VCFs     | 252     | 
+| MAFs     | 2     | 
+
+
+## 3.3. Notes
+1. Initially we received 237 fastqs, BAMs, BAIs and Quants (raw, gene and gene_normalized)
+2. Later **16 RNA-Seq samples were resequenced** and their fastqs, BAMs, BAIs and Quants (raw, gene and gene_normalized) were added to the list, bringing the total to 253 samples.
+3. Few samples, which were completely absent before were part of the 16 re-sequenced samples. So, it's not strictly re-sequencing as we have few new samples.
+4. Level4 files, which include **125 samples from SABCS conference** were provided.
+5. We later received VCFs as well, but only for 252 samples. Upon further inspection, we noticed on 251 aliquots overlap.
+6. MAF files were also given. The one big file (~65GB), has variants from all VCFs (*assumed*). 
+7. A small MAF file which includes only variants from genes brca1, brca2, palb2, atm and chek2 was also provided. *This is assumed to be a subset*.
+
+## 3.4. Issues
+
+### 3.4.1. Re-sequencing issues
+1. It was assumed the re-sequenced samples were better than the previous ones. But that's not always the case.
+2. Among the 125 SABCS samples, sometimes older samples were picked instead of the new re-sequenced samples.
+
+### 3.4.2. VCF issues
+1. We found 251 common aliquots (samples) between my sheet and their mapping file.
+2. AUR-AFE4-TTM2-A-1-1-R-A742-41 and AUR-AFE5-TTM10-A-1-1-R-A742-41 is missing in the VCF mapping file.
+3. AUR-AE5H-TTM1-A-1-1-R-A742-41 is missing in our list. I double checked the list of files originally provided and can find no record of this sample.
+4. Interestingly AUR-AE5H-TTM1 is absent in RNA-Seq, but present in WES/WGS and Methylation.
+
+## 3.5. SABCS
+For SABCS conference, the best 125 RNA-Seq aliqout samples were selected. The 16 re-seqeunced samples are not necessarily a part of these 
+
+# 4. Methylation
+Four level of files were provided for Methylation data, and they were submitted as V1 and V2.
+
+## 4.1. Location
+The files are located in the following directories:
+
+```
+achakka: Methylation$ pwd
+/pghbio/aurora/data/aurora/Methylation
+achakka: Methylation$ tree -d -L 4
+.
+├── V1
+│   └── VARI_MethylationEPIC
+│       └── MethylationEPIC__Current
+│           ├── MethylationEPIC_Level_1.Batch.Version
+│           ├── MethylationEPIC_Level_2.Batch.Version
+│           ├── MethylationEPIC_Level_3.Batch.Version
+│           └── MethylationEPIC_Level_4.Version
+└── V2
+    └── VARI_MethylationEPIC
+        ├── MethylationEPIC_Archives
+        │   └── MethylationEPIC_Level_4.Version
+        └── MethylationEPIC__Current
+            ├── MethylationEPIC_Level_1.Batch.Version
+            ├── MethylationEPIC_Level_2.Batch.Version
+            ├── MethylationEPIC_Level_3.Batch.Version
+            └── MethylationEPIC_Level_4.Version
+```
+## 4.2. Files summary
+
+| File_type | No. of files | 
+| -------- | -------- | 
+| IDAT (level1)     | 396     | 
+| TSV (level2)     | 198     | 
+| TSV (level3)     | 198     | 
+| TSV (level4)    | 1     | 
+| TSV (level5)     | 1     | 
+
+## 4.3. Notes
+1. V1 files included all levels upto level 5
+2. V2 files, which were reanalyzed were also provided. But we have not been provided with level 5 file yet.
+
+## 4.4. Issues
+1. The level 4 files provided only the probe id's for V2.
+2. We need to know if the annotations will be provided for them, or we need to annotated it by ourselves.
+
+
+
+# 5. H&E Slides
+## 5.1. Location
+H&E slides have files in .svs format. The files can be found in the following location.
+
+```
+achakka: HE_slides_101719$ pwd
+/pghbio/aurora/data/aurora/HE_slides_101719
+achakka: HE_slides_101719$ tree -d
+.
+├── Metadata
+├── nationwidechildrens.org_BRCA.tissue_images.Level_1.517.0.AUR
+└── nationwidechildrens.org_BRCA.tissue_images.Level_1.620.0.AUR
+```
+
+## 5.2. Files
+
+In total there are 228 H&E .svs images.
+
+
+
+# 6. Metadata
+Includes pipeline and metadata information.
+
+## 6.1. Location
+
+The metadata files can be found in:
+
+```
+achakka: Metadata$ pwd
+/pghbio/aurora/data/aurora/Metadata
+achakka: Metadata$ tree
+.
+├── DNA-Seq
+│   ├── 180718_Aurora_NCH.xlsx
+│   └── Aurora_DNAseq_methods.docx
+├── Documentation
+├── HandE_slides
+│   ├── AUR\ DNA\ A78F\ VA.xlsx
+│   ├── AUR\ DNA\ A78G\ IGM.xlsx
+│   ├── AUR\ RNA\ A78E\ UNC.xlsx
+│   └── slide_to_aur_Id_Link.xlsx
+├── Meth
+│   ├── Data.description_180921.pdf
+│   └── Meth_sample.mapping.tsv
+├── Misc
+│   ├── Aurora_DATA_2018-09-27_1152.csv
+│   ├── Aurora_Patientid_Clinical_Combined_wLabels_10_3_2018.xlsx
+│   └── Aurora_specimen_ids.xlsx
+└── RNA-Seq
+    ├── b1.AURORA_pilot_RNAseq.metadata.final.tsv
+    ├── b2_metadata.tsv
+    ├── Nextflow
+    │   ├── readme_email.txt
+    │   └── RNA-Seq_Aurora.zip
+    └── RNA.vcf.mapping.file.txt
+
+```
+# 7. cBio
+**On Hold**
+
+## 7.1. Issues
+1. We need discrete CN values. We have only been provided with log2 rations.
+2. MAF files are needed for variant calling. We have them in VCF format.
+
+
+# 8. ESTIMATE
+
+To calculate tumor purity, ESIMATE algorithm was run on gene expression data.
+
+## 8.1. Input
+The required input files for this is just gene expression data set, with HUGO symbols.
+
+I used two datasets for calculating tumor purity, which gives us two results. The datasets are:
+
+1. SABCS 125 samples expression dataset provided in Box: `AURORA_UQN_125_log2_w0_70p_batch_corrected_mdctr.st.txt`
+2. Gene level count data from 253 samples available in PSC. 
+
+### 8.1.1. SABCS
+The file with log2 values provided in Box was directly used for analysis and the results were generated.
+
+It wasn't clear if log2 values or unlog should be used. So, I unlogged the data as well and ran the algorithm. Both produced the same results.
+
+
+### 8.1.2. 253 samples
+The gene level counts from 253 samples were used for this analysis. The first two rows includes the sample name and header. So, this had to be removed before proceeding with the analysis.
+
+The raw gene level counts were normalized and converted to CPM values using edgeR package. This CPM matrix was provided as input for ESTIMATE algorithm.
+
+## 8.2. Results
+
+The results of both datasets can be found in the excel sheet *estimateresults.xlsx* file on Box.
+
+The stromal, immune and tumor scores of the SABCS (125) samples in the SABCS dataset and does not overlap with SABCS 125 samples in the all 253 samples dataset.
+
+## 8.3. Notes
+1. Using log2 or unlog values does not seem to make a difference in the scores.
+2. The scores for 125 SABCS samples are different between the datasets.
+3. As a sanity check, mapping of file names with aliquot barcodes was rechecked based on the columns names provided by the SABCS dataset. The file mappings were right, and the difference in values is not because of incorrect file mappings.
+
+###### tags: `Aurora`
