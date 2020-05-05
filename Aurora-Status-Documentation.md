@@ -1,7 +1,3 @@
----
-title: 'Aurora US'
----
-
 # 1. Data  
 The data transferred can be found in pghbio under the folder:
 ```
