@@ -325,7 +325,7 @@ The raw gene level counts were normalized and converted to CPM values using edge
 library("edgeR")
 library(estimate)
 
-# Mapping between aliquots and file names (gene-level quants). Quants here refers to salmon quant files.
+# mapping between aliquots and file names (gene-level quants)
 map.file <- read.delim2("rnaseq_mapping.txt")
 files <- list.files("../../Results/RNA-Seq/Quants/gene", pattern="*salmon_gene.txt", full.names=TRUE)
 
@@ -343,7 +343,7 @@ colnames(counts) = metadata$BCR.aliquot.barcode
 # normalize
 d = DGEList(counts=counts)
 # Estimate normalization factors using
-d = calcNormFactors(d)
+d = calcNormFactors(d, method="TMM")
 
 # simple design
 d = estimateCommonDisp(d)
@@ -355,11 +355,11 @@ gene_names_n <- row.names(n_cpms)
 n_cpms <- cbind(gene_names_n, n_cpms)
 
 # write the cpm output
-write.table(n_cpms, file = "../../Results/RNA-Seq/Counts/Aurora_253_samples_gene_counts_cpm_normalized.txt",
+write.table(n_cpms, file = "../../Results/RNA-Seq/Counts/Aurora_253_samples_gene_counts_cpm_TMMnormalized.txt",
             quote = FALSE, sep = "\t", row.names = FALSE)
 
 ## ESTIMATE tumor purity
-filterCommonGenes(input.f="../../Results/RNA-Seq/Counts/Aurora_253_samples_gene_counts_cpm_normalized.txt", 
+filterCommonGenes(input.f="../../Results/RNA-Seq/Counts/Aurora_253_samples_gene_counts_cpm_TMMnormalized.txt", 
                   output.f="../../Results/RNA-Seq/ESTIMATE/253_samples/genes_ncpms.gct", 
                   id="GeneSymbol")
 estimateScore("../../Results/RNA-Seq/ESTIMATE/253_samples/genes_ncpms.gct", 
