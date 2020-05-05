@@ -1,6 +1,7 @@
 ---
 title: 'Aurora US'
 ---
+
 # 1. Data  
 The data transferred can be found in pghbio under the folder:
 ```
@@ -324,7 +325,7 @@ The raw gene level counts were normalized and converted to CPM values using edge
 library("edgeR")
 library(estimate)
 
-# mapping between aliquots and file names (gene-level quants)
+# Mapping between aliquots and file names (gene-level quants). Quants here refers to salmon quant files.
 map.file <- read.delim2("rnaseq_mapping.txt")
 files <- list.files("../../Results/RNA-Seq/Quants/gene", pattern="*salmon_gene.txt", full.names=TRUE)
 
