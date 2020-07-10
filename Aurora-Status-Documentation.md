@@ -111,7 +111,7 @@ intron
 unknown
 blanks (any empty cells)
 
-CRAVAT results did not have depth values in them. So, depth values obtained from MAF file were added this filtered variant list as well. It can be found in file: _cravat_variants_filtered_with_depth_. 7 new columns were added and their description can be found below:
+CRAVAT results did not have depth values in them. So, depth values obtained from MAF file were added this filtered variant list as well. It can be found in file: _cravat_variants_filtered_with_depth.tsv_. 7 new columns were added and their description can be found below:
 1. t_depth - tumor overall depth
 2. t_ref_count - tumor ref allele depth
 3. t_alt_count - tumor alt allele depth
