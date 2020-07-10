@@ -429,4 +429,44 @@ The stromal, immune and tumor scores of the SABCS (125) samples in the SABCS dat
 2. The scores for 125 SABCS samples are different between the datasets.
 3. As a sanity check, mapping of file names with aliquot barcodes was rechecked based on the columns names provided by the SABCS dataset. The file mappings were right, and the difference in values is not because of incorrect file mappings.
 
+# 9. Sample Mislabeling
+
+## Dr. Adrian Lee's email (Jun 23, 2020)
+
+### AFUG TTP1 and AER6 TTM4
+
+Raw and processed sequencing files (e.g. the whole sample folder from that patient) will be archived at PSC and made not available. 
+
+**For processed data at Box:**
+1. Susana to remove samples from RNAseq count matrix
+2. Toshi to remove samples from Level 4 and 5 data frames
+3. Ben we will delete the clonality and CNV files for these cases as these remain as individual files.
+
+### AER5 NT1 and AER5 TTM2
+
+One suggestion is to create dummy names e.g AER5 TTPX (AER5 NT1) and AER5 NTX (AER5 TTM1) and then virtually link files to these dummy names. [Note AER5 NT1 is actually a primary taken at autopsy].
+
+Alternative is to rename at the source e.g. bioXML, REDCAP and all files downstream. We will discuss what this would look like and report back next Tues.
+
+### AEF9 TTM1, 2, and 4
+
+Needs some more discussion
+
+## Dr. Adrian Lee's email (July 2, 2020)
+Dear All,  
+A summary of what I heard on Tues and how we intend to implement this (perhaps with final approval after next Tues meeting).  
+AFUG TTP1 and AER6 TTM4 – will proceed with archiving of raw files at PSC out of view, and removal of downstream analysis files.  
+### AER5 NT1 and AER5 TTM2
+**AER5 TTM2** - as it was harvested as a tumor goal is to leave it as TTM2, but clearly has low purity – will leave labeling as is and note that it was used as a normal for DNA analysis.  
+**AER5 NT1** – clearly has primary breast tumor in it. Will rename to either AER5 NT1_TTPX or AER5 TTPX. I don’t think it really matters how this is handled, perhaps former is clearer (AER5 NT1_TTPX). BTW not sure if the X could throw a spanner in any analysis/file searching etc and whether it should just be the next number e.g. TTP4.
+
+Given that we will rename AER5 NT1 some comments and questions for each site:
+REDCAP – Katie you will add notes on the switch in Redcap. Are there any data fields in this sample that need changing. As we use this to harvest clinical data and link to XML and downstream data files we need to know what you think will change in Redcap, if anything, and if it changes a pull of the new data will be important.
+XML - We think it best if NCH alters the XML for this sample and then send us the new file – if we alter the XML it will be conflicting with the one at NCH.
+
+Once we have the edited XML we will use this to link to the clinical data and all downstream files. We can then do a ‘find and replace’ on file names.  
+I enclosed the slides we showed on Tues on how this will happen on the backend.  
+
+All the best  
+Adrian
 ###### tags: `Aurora`
