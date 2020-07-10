@@ -80,13 +80,69 @@ The summary of files can be seen below
 
 A table summarizing the number of files can be seen below:
 
+## 2.3. VCF Annotation
 
-## 2.3. Notes
+WES and WGS VCF files were annotated using Vcf2maf and CRAVAT
+
+### 2.3.1 Vcf2maf
+WES and WGS files were filtered to keep only variants which were labeled as PASS. The filtered files were then annotated using Vcf2maf to results MAF files.
+
+The files were combined into one single MAF file and shared.
+
+### 2.3.2 CRAVAT
+CRAVAT (https://run.opencravat.org/submit/nocache/index.html) takes input in the VCF format or it's own tab separated format. We used MAF files to obtain input format required for CRAVAT, as VCF files were creating issues.
+
+The CRAVAT results can be found in the folder: WES_144samples_CRAVAT_input.maf/
+
+The CRAVAT produced 4 TSV files:
+1. WES_144samples_CRAVAT_input.maf.gene.tsv
+2. WES_144samples_CRAVAT_input.maf.mapping.tsv
+3. WES_144samples_CRAVAT_input.maf.sample.tsv
+4. WES_144samples_CRAVAT_input.maf.variant.tsv
+
+**Filtered Variants and Depth values**   
+The variant file (WES_144samples_CRAVAT_input.maf.variant.tsv) is huge (~7GB), so as requested by Dr. Adrian Lee, the variants that were not interesting i.e., do not result in amino acid change were filtered out. The annotations which were filtered out are:
+2kb downstream
+2kb upstream
+3-prime utr
+5-prime utr
+synonymous
+intron
+unknown
+blanks (any empty cells)
+
+CRAVAT results did not have depth values in them. So, depth values obtained from MAF file were added this filtered variant list as well. It can be found in file: _cravat_variants_filtered_with_depth_. 7 new columns were added and their description can be found below:
+1. t_depth - tumor overall depth
+2. t_ref_count - tumor ref allele depth
+3. t_alt_count - tumor alt allele depth
+4. t_af - tumor allele frequency
+5. n_depth - normal overall depth
+6. n_ref_count - normal ref allele depth
+7. n_alt_count - normal alt allele depth
+
+Notes:
+1. If a variant is present in more than one sample, the sample name column lists all the samples which have this variant. They are separated by ‘;’.
+2. So, to maintain the same format, each of the 7 depth values were separated by ‘;’ for multi sample variants. 
+
+
+For e.g., (selected only sample_name and depth columns)
+Variants present in only one sample and multiple samples with the depth values look like below:
+
+```
+base:samples	t_depth	t_ref_count	t_alt_count	t_af	n_depth	n_ref_count	n_alt_count
+A738_H06	8	3	5	0.625	571	571	0
+A738_H06;A739_C08	14;62	5;52	9;10	0.642857142857143;0.161290322580645	665;690	665;690	0;0
+```
+
+**Significant Genes List**   
+A list of 74 significant genes was provided. WES_144samples_CRAVAT_input.maf.variant.tsv was filtered to keep variants found only in these 74 genes. All variants were kept and no other filters were applied. Depth values were added to this file as well. It can be found in: cravat_variants_significant_genes_with_depth.tsv
+
+## 2.4. Notes
 1. 7 WES samples were re-analyzed. We received 5 BAMs and 7 annotation VCFs.
 2. Clonality and cellularity information were provided with 47 normal patient id's.
 
 
-## 2.4. Issues
+## 2.5. Issues
 1. 11 patients seem to have tumor name mismatches in the VCF files. This is true for both WES and WGS samples.
 2. There are 144 mutect2 variant calling VCF files.
 3. 53 VCF files have a mismatch with tumor name and the VCF file.
