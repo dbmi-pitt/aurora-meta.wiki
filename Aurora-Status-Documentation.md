@@ -442,7 +442,7 @@ Raw and processed sequencing files (e.g. the whole sample folder from that patie
 2. Toshi to remove samples from Level 4 and 5 data frames
 3. Ben we will delete the clonality and CNV files for these cases as these remain as individual files.
 
-### AER5 NT1 and AER5 TTM2
+### AER5 NT1 and AER5 TTM2 (TTP3 as well?)
 
 One suggestion is to create dummy names e.g AER5 TTPX (AER5 NT1) and AER5 NTX (AER5 TTM1) and then virtually link files to these dummy names. [Note AER5 NT1 is actually a primary taken at autopsy].
 
