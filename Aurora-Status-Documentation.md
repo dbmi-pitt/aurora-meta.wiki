@@ -268,7 +268,17 @@ achakka: Methylation$ tree -d -L 4
 ## 4.3. Notes
 1. V1 files included all levels upto level 5
 2. V2 files, which were reanalyzed were also provided. But we have not been provided with level 5 file yet.
+3. The following email on Aug 21, 2020:
 
+`Adrian,`
+`Can you review the file Toshi sent to see if it has the type of annotation we need to create the freeze set.`
+`I've also moved the data to Box under Molecular Data/Freeze Set`
+
+`Anish,`
+`Please me a note of this file and add it to the documentation.`
+
+`thanks`
+`uMa`
 ## 4.4. Issues
 1. The level 4 files provided only the probe id's for V2.
 2. We need to know if the annotations will be provided for them, or we need to annotated it by ourselves.
