@@ -19,6 +19,18 @@ Softlinks of all the files were used to organize by patient. They can be found i
 /pghbio/aurora/data/ByPatient
 ```
 
+## 1.1. Data Changes
+
+Email from Anthony Bryan (09/09/20): 
+
+> The relabel for AER5 NT1 has been completed at NCH and the updated XML has been uploaded. The new and old barcodes are provided below for your reference. 
+
+|Old_Barcode| New_Barcode |Biospecimen Barcode Bottom|
+| -------- | -------- | -------- |
+|AUR-AER5-NT1-A-2-1-D-A745-37| AUR-AER5-TTP2-B-2-1-D-A745-37| 175152452|
+|AUR-AER5-NT1-A-2-1-R-A742-41| AUR-AER5-TTP2-B-2-1-R-A742-41| 175152357|
+|AUR-AER5-NT1-A-2-1-D-A738-43| AUR-AER5-TTP2-B-2-1-D-A738-43 |175156004|
+
 # 2. DNA-Seq
 
 ## 2.1. Location
